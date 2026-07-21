@@ -1,0 +1,1909 @@
+/*=========================================================
+                    KNOW YOUR CYBER
+                  FUTURISTIC CYBER THEME
+-----------------------------------------------------------
+Author : Michael Smith
+
+Description
+-----------
+Main stylesheet controlling the appearance of the website.
+
+Features
+
+• Glassmorphism
+• Neon lighting
+• Animated cyber grid
+• HUD effects
+• Interactive cards
+• Floating particles
+• Terminal styling
+• Responsive layout
+=========================================================*/
+
+
+
+/*=========================================================
+                    GLOBAL RESET
+=========================================================*/
+
+*{
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+}
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+body{
+
+font-family:Arial,Helvetica,sans-serif;
+
+background:#03030b;
+
+color:white;
+
+overflow-x:hidden;
+
+position:relative;
+
+}
+
+
+
+/*=========================================================
+                    CYBER BACKGROUND
+=========================================================*/
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:
+
+radial-gradient(circle at 15% 20%,rgba(0,255,255,.08),transparent 25%),
+
+radial-gradient(circle at 85% 15%,rgba(140,0,255,.10),transparent 35%),
+
+radial-gradient(circle at 55% 90%,rgba(0,255,120,.08),transparent 35%),
+
+#03030b;
+
+z-index:-5;
+
+}
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+top:-50%;
+
+left:-50%;
+
+width:200%;
+
+height:200%;
+
+background-image:
+
+linear-gradient(rgba(0,255,255,.04) 1px,transparent 1px),
+
+linear-gradient(90deg,rgba(0,255,255,.04) 1px,transparent 1px);
+
+background-size:70px 70px;
+
+animation:gridMove 25s linear infinite;
+
+z-index:-4;
+
+}
+
+@keyframes gridMove{
+
+from{
+
+transform:translateY(0);
+
+}
+
+to{
+
+transform:translateY(70px);
+
+}
+
+}
+
+
+
+/*=========================================================
+                    PARTICLE CANVAS
+=========================================================*/
+
+canvas{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+z-index:-3;
+
+}
+
+
+
+/*=========================================================
+                    CURSOR GLOW
+=========================================================*/
+
+.cursor-glow{
+
+position:fixed;
+
+width:220px;
+
+height:220px;
+
+border-radius:50%;
+
+background:
+
+radial-gradient(circle,
+
+rgba(0,255,255,.28),
+
+rgba(0,255,255,.08),
+
+transparent 70%
+
+);
+
+pointer-events:none;
+
+transform:translate(-50%,-50%);
+
+filter:blur(18px);
+
+z-index:9999;
+
+mix-blend-mode:screen;
+
+}
+
+
+
+/*=========================================================
+                    HEADER
+=========================================================*/
+
+header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:22px 9%;
+
+background:rgba(0,0,0,.45);
+
+backdrop-filter:blur(15px);
+
+border-bottom:1px solid rgba(0,255,255,.15);
+
+position:sticky;
+
+top:0;
+
+z-index:999;
+
+box-shadow:
+
+0 10px 35px rgba(0,255,255,.08);
+
+}
+
+
+
+/*=========================================================
+                    LOGO
+=========================================================*/
+
+.logo h1{
+
+font-size:2.3rem;
+
+letter-spacing:2px;
+
+color:#00ffff;
+
+text-shadow:
+
+0 0 8px cyan,
+
+0 0 20px cyan,
+
+0 0 40px blue,
+
+0 0 70px purple;
+
+animation:logoPulse 4s infinite;
+
+}
+
+.logo p{
+
+margin-top:5px;
+
+letter-spacing:3px;
+
+font-size:.8rem;
+
+color:#99dfff;
+
+}
+
+@keyframes logoPulse{
+
+50%{
+
+text-shadow:
+
+0 0 15px cyan,
+
+0 0 30px cyan,
+
+0 0 60px blue,
+
+0 0 100px purple;
+
+}
+
+}
+
+
+
+/*=========================================================
+                    NAVIGATION
+=========================================================*/
+
+nav ul{
+
+display:flex;
+
+list-style:none;
+
+gap:30px;
+
+}
+
+nav a{
+
+text-decoration:none;
+
+color:white;
+
+font-weight:bold;
+
+transition:.35s;
+
+position:relative;
+
+}
+
+.controls select option{
+
+background:#10131b;
+
+color:#ffffff;
+
+}
+
+nav a::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+bottom:-8px;
+
+width:0;
+
+height:2px;
+
+background:#00ffff;
+
+transition:.4s;
+
+box-shadow:
+
+0 0 12px cyan,
+
+0 0 25px cyan;
+
+}
+
+nav a:hover{
+
+color:#00ffff;
+
+text-shadow:
+
+0 0 12px cyan,
+
+0 0 25px cyan;
+
+}
+
+nav a:hover::after{
+
+width:100%;
+
+}
+
+nav a.active{
+
+color:#b100ff;
+
+text-shadow:
+
+0 0 12px #b100ff,
+
+0 0 25px #b100ff;
+
+}
+
+
+
+/*=========================================================
+                    HERO SECTION
+=========================================================*/
+
+.hero{
+
+position:relative;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+min-height:92vh;
+
+padding:90px 10%;
+
+overflow:hidden;
+
+}
+
+.hero-content{
+
+max-width:950px;
+
+position:relative;
+
+z-index:20;
+
+}
+
+.hero h2{
+
+font-size:4.8rem;
+
+margin-bottom:25px;
+
+line-height:1.05;
+
+text-shadow:
+
+0 0 12px cyan,
+
+0 0 30px cyan,
+
+0 0 60px blue,
+
+0 0 110px purple;
+
+animation:titlePulse 5s infinite;
+
+}
+
+.hero p{
+
+font-size:1.15rem;
+
+line-height:1.8;
+
+color:#d8d8d8;
+
+max-width:760px;
+
+margin:auto;
+
+margin-bottom:40px;
+
+}
+
+@keyframes titlePulse{
+
+50%{
+
+text-shadow:
+
+0 0 18px cyan,
+
+0 0 40px cyan,
+
+0 0 80px blue,
+
+0 0 150px purple;
+
+}
+
+}
+
+/*=========================================================
+                    TERMINAL WINDOW
+=========================================================*/
+
+.terminal-window{
+
+background:rgba(0,0,0,.55);
+
+border:1px solid rgba(0,255,255,.2);
+
+border-radius:15px;
+
+overflow:hidden;
+
+backdrop-filter:blur(15px);
+
+margin-bottom:45px;
+
+box-shadow:
+
+0 0 20px rgba(0,255,255,.18);
+
+}
+
+.terminal-header{
+
+display:flex;
+
+gap:10px;
+
+padding:12px 18px;
+
+background:rgba(255,255,255,.05);
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.terminal-header span{
+
+width:13px;
+
+height:13px;
+
+border-radius:50%;
+
+}
+
+.red{
+
+background:#ff4f4f;
+
+}
+
+.yellow{
+
+background:#ffd000;
+
+}
+
+.green{
+
+background:#00ff88;
+
+}
+
+#terminalBoot{
+
+padding:25px;
+
+text-align:left;
+
+font-family:Consolas,monospace;
+
+}
+
+.terminal-text{
+
+color:#00ff88;
+
+margin-bottom:12px;
+
+letter-spacing:1px;
+
+text-shadow:
+
+0 0 10px #00ff88;
+
+}
+
+
+
+/*=========================================================
+                    HERO BUTTONS
+=========================================================*/
+
+.hero-buttons{
+
+display:flex;
+
+justify-content:center;
+
+gap:25px;
+
+flex-wrap:wrap;
+
+}
+
+.button{
+
+display:inline-block;
+
+padding:16px 38px;
+
+text-decoration:none;
+
+border-radius:12px;
+
+border:2px solid cyan;
+
+color:white;
+
+font-weight:bold;
+
+background:rgba(0,255,255,.06);
+
+backdrop-filter:blur(10px);
+
+transition:.35s;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.button::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-120%;
+
+width:70%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.4),
+
+transparent
+
+);
+
+transform:skewX(-25deg);
+
+}
+
+.button:hover::before{
+
+left:160%;
+
+transition:.8s;
+
+}
+
+.button:hover{
+
+transform:
+
+translateY(-6px)
+
+scale(1.03);
+
+background:cyan;
+
+color:black;
+
+box-shadow:
+
+0 0 18px cyan,
+
+0 0 40px cyan,
+
+0 0 90px cyan;
+
+}
+
+.secondary{
+
+border-color:#b100ff;
+
+background:rgba(177,0,255,.08);
+
+}
+
+.secondary:hover{
+
+background:#b100ff;
+
+color:white;
+
+box-shadow:
+
+0 0 20px #b100ff,
+
+0 0 45px #b100ff,
+
+0 0 100px #b100ff;
+
+}
+
+
+
+/*=========================================================
+                    STATUS PANEL
+=========================================================*/
+
+.status-panel{
+
+display:inline-flex;
+
+align-items:center;
+
+gap:15px;
+
+padding:15px 25px;
+
+margin-top:50px;
+
+border-radius:50px;
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(0,255,255,.15);
+
+backdrop-filter:blur(15px);
+
+}
+
+.status-dot{
+
+width:14px;
+
+height:14px;
+
+border-radius:50%;
+
+background:#00ff88;
+
+box-shadow:
+
+0 0 12px #00ff88,
+
+0 0 25px #00ff88;
+
+animation:pulseDot 1.5s infinite;
+
+}
+
+#threatLevel{
+
+color:#ff8800;
+
+font-size:1.1rem;
+
+letter-spacing:2px;
+
+text-shadow:
+
+0 0 10px orange,
+
+0 0 25px orange;
+
+}
+
+@keyframes pulseDot{
+
+0%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.5);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+
+
+/*=========================================================
+                    HUD RINGS
+=========================================================*/
+
+.hud-ring{
+
+position:absolute;
+
+border-radius:50%;
+
+border:1px solid rgba(0,255,255,.12);
+
+pointer-events:none;
+
+}
+
+.ring1{
+
+width:520px;
+
+height:520px;
+
+animation:rotateRing 35s linear infinite;
+
+}
+
+.ring2{
+
+width:680px;
+
+height:680px;
+
+border-color:rgba(177,0,255,.12);
+
+animation:rotateRingReverse 45s linear infinite;
+
+}
+
+.ring3{
+
+width:840px;
+
+height:840px;
+
+border-style:dashed;
+
+border-color:rgba(0,255,136,.08);
+
+animation:rotateRing 60s linear infinite;
+
+}
+
+@keyframes rotateRing{
+
+from{
+
+transform:rotate(0deg);
+
+}
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+@keyframes rotateRingReverse{
+
+from{
+
+transform:rotate(360deg);
+
+}
+
+to{
+
+transform:rotate(0deg);
+
+}
+
+}
+/*=========================================================
+                    FLOATING GLOW ORBS
+=========================================================*/
+
+.glow-orb{
+
+position:absolute;
+
+border-radius:50%;
+
+filter:blur(25px);
+
+pointer-events:none;
+
+opacity:.55;
+
+animation:floatOrb 12s ease-in-out infinite;
+
+}
+
+.orb1{
+
+width:260px;
+
+height:260px;
+
+background:#00ffff;
+
+top:10%;
+
+left:12%;
+
+animation-delay:0s;
+
+}
+
+.orb2{
+
+width:180px;
+
+height:180px;
+
+background:#7b2cff;
+
+bottom:15%;
+
+right:12%;
+
+animation-delay:3s;
+
+}
+
+.orb3{
+
+width:220px;
+
+height:220px;
+
+background:#00ff88;
+
+top:55%;
+
+left:72%;
+
+animation-delay:6s;
+
+}
+
+@keyframes floatOrb{
+
+0%{
+
+transform:translate(0,0) scale(1);
+
+}
+
+25%{
+
+transform:translate(30px,-25px) scale(1.08);
+
+}
+
+50%{
+
+transform:translate(-25px,20px) scale(.95);
+
+}
+
+75%{
+
+transform:translate(20px,-15px) scale(1.06);
+
+}
+
+100%{
+
+transform:translate(0,0) scale(1);
+
+}
+
+}
+
+
+
+/*=========================================================
+                    SCAN LINE
+=========================================================*/
+
+.scan-line{
+
+position:absolute;
+
+top:-220px;
+
+left:0;
+
+width:100%;
+
+height:220px;
+
+background:
+
+linear-gradient(
+
+transparent,
+
+rgba(0,255,255,.18),
+
+transparent
+
+);
+
+animation:scanMove 8s linear infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes scanMove{
+
+0%{
+
+top:-220px;
+
+}
+
+100%{
+
+top:110%;
+
+}
+
+}
+
+
+
+/*=========================================================
+                    STATS SECTION
+=========================================================*/
+
+.stats{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+gap:35px;
+
+padding:90px 10%;
+
+}
+
+.glass-card{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(0,255,255,.12);
+
+border-radius:20px;
+
+padding:40px;
+
+text-align:center;
+
+backdrop-filter:blur(15px);
+
+transition:.4s;
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+.glass-card.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+.glass-card:hover{
+
+box-shadow:
+
+0 0 25px cyan,
+
+0 0 70px rgba(0,255,255,.35);
+
+}
+
+.glass-card h3{
+
+font-size:2.8rem;
+
+margin-bottom:15px;
+
+color:#00ffff;
+
+text-shadow:
+
+0 0 15px cyan,
+
+0 0 30px cyan;
+
+}
+
+.glass-card p{
+
+color:#d7d7d7;
+
+line-height:1.6;
+
+}
+
+
+
+/*=========================================================
+                    FEATURE CARDS
+=========================================================*/
+
+.content-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:35px;
+
+padding:20px 10% 100px;
+
+}
+
+.feature-card{
+
+background:rgba(255,255,255,.04);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:18px;
+
+padding:35px;
+
+backdrop-filter:blur(15px);
+
+transition:.4s;
+
+opacity:0;
+
+transform:translateY(40px);
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+.feature-card.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+.feature-card::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:
+
+linear-gradient(
+
+135deg,
+
+rgba(0,255,255,.08),
+
+transparent,
+
+rgba(177,0,255,.08)
+
+);
+
+opacity:0;
+
+transition:.4s;
+
+}
+
+.feature-card:hover::before{
+
+opacity:1;
+
+}
+
+.feature-card:hover{
+
+box-shadow:
+
+0 0 20px cyan,
+
+0 0 60px rgba(0,255,255,.25);
+
+}
+
+.feature-card h3{
+
+margin-bottom:18px;
+
+color:#00ffff;
+
+font-size:1.5rem;
+
+text-shadow:
+
+0 0 12px cyan;
+
+}
+
+.feature-card p{
+
+line-height:1.8;
+
+color:#d8d8d8;
+
+}
+
+/*=========================================================
+                    PAGE HERO
+=========================================================*/
+
+.page-hero{
+
+text-align:center;
+
+padding:90px 10% 50px;
+
+}
+
+.page-hero h2{
+
+font-size:3.5rem;
+
+margin-bottom:20px;
+
+text-shadow:
+
+0 0 12px cyan,
+
+0 0 35px blue,
+
+0 0 70px purple;
+
+}
+
+.page-hero p{
+
+color:#d7d7d7;
+
+line-height:1.8;
+
+}
+
+
+
+/*=========================================================
+                    DATABASE PANEL
+=========================================================*/
+
+.database-panel{
+
+padding:40px 10% 100px;
+
+}
+
+.controls{
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+margin-bottom:45px;
+
+}
+
+.controls input,
+
+.controls select{
+
+padding:16px 22px;
+
+min-width:300px;
+
+border-radius:12px;
+
+border:1px solid rgba(0,255,255,.25);
+
+background:rgba(255,255,255,.05);
+
+color:white;
+
+backdrop-filter:blur(15px);
+
+outline:none;
+
+transition:.35s;
+
+}
+
+.controls input:focus,
+
+.controls select:focus{
+
+border-color:#00ffff;
+
+box-shadow:
+
+0 0 15px cyan,
+
+0 0 40px rgba(0,255,255,.25);
+
+}
+
+
+
+/*=========================================================
+                    BREACH GRID
+=========================================================*/
+
+.breach-grid{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(auto-fit,minmax(300px,1fr));
+
+gap:35px;
+
+}
+
+.breach-card{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(0,255,255,.10);
+
+border-radius:18px;
+
+padding:30px;
+
+backdrop-filter:blur(15px);
+
+position:relative;
+
+overflow:hidden;
+
+transition:.4s;
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+.breach-card.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+.breach-card::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:
+
+linear-gradient(
+
+135deg,
+
+rgba(0,255,255,.08),
+
+transparent,
+
+rgba(177,0,255,.08)
+
+);
+
+opacity:0;
+
+transition:.4s;
+
+}
+
+.breach-card:hover::before{
+
+opacity:1;
+
+}
+
+.breach-card:hover{
+
+box-shadow:
+
+0 0 25px cyan,
+
+0 0 60px rgba(0,255,255,.30);
+
+}
+
+.breach-card h3{
+
+position:relative;
+
+margin-bottom:18px;
+
+font-size:1.6rem;
+
+color:#00ffff;
+
+text-shadow:
+
+0 0 10px cyan;
+
+z-index:2;
+
+}
+
+.breach-card p{
+
+position:relative;
+
+line-height:1.8;
+
+margin-bottom:12px;
+
+color:#d9d9d9;
+
+z-index:2;
+
+}
+
+
+
+/*=========================================================
+                    SEVERITY BADGES
+=========================================================*/
+
+.severity{
+
+display:inline-block;
+
+margin-top:15px;
+
+padding:8px 18px;
+
+border-radius:50px;
+
+font-size:.85rem;
+
+font-weight:bold;
+
+letter-spacing:1px;
+
+position:relative;
+
+z-index:2;
+
+}
+
+.Critical{
+
+background:rgba(255,0,90,.15);
+
+color:#ff4f7b;
+
+box-shadow:
+
+0 0 15px rgba(255,0,90,.35);
+
+}
+
+.High{
+
+background:rgba(255,140,0,.15);
+
+color:#ffb347;
+
+box-shadow:
+
+0 0 15px rgba(255,140,0,.35);
+
+}
+
+.Medium{
+
+background:rgba(0,255,120,.15);
+
+color:#00ff88;
+
+box-shadow:
+
+0 0 15px rgba(0,255,120,.35);
+
+}
+
+
+
+/*=========================================================
+                    NO RESULTS
+=========================================================*/
+
+.no-results{
+
+grid-column:1/-1;
+
+text-align:center;
+
+font-size:1.3rem;
+
+color:#ff4f7b;
+
+text-shadow:
+
+0 0 12px #ff4f7b;
+
+padding:60px;
+
+}
+
+/*=========================================================
+                    ADVICE PAGE
+=========================================================*/
+
+.advice-grid{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(auto-fit,minmax(300px,1fr));
+
+gap:35px;
+
+padding:40px 10% 100px;
+
+}
+
+.advice-card{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(177,0,255,.12);
+
+border-radius:18px;
+
+padding:35px;
+
+backdrop-filter:blur(15px);
+
+position:relative;
+
+overflow:hidden;
+
+transition:.4s;
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+.advice-card.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+.advice-card::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:
+
+linear-gradient(
+
+135deg,
+
+rgba(177,0,255,.12),
+
+transparent,
+
+rgba(0,255,255,.08)
+
+);
+
+opacity:0;
+
+transition:.4s;
+
+}
+
+.advice-card:hover::before{
+
+opacity:1;
+
+}
+
+.advice-card:hover{
+
+box-shadow:
+
+0 0 25px #b100ff,
+
+0 0 70px rgba(177,0,255,.30);
+
+}
+
+.advice-card h3{
+
+position:relative;
+
+margin-bottom:18px;
+
+color:#b100ff;
+
+font-size:1.5rem;
+
+text-shadow:
+
+0 0 12px #b100ff;
+
+z-index:2;
+
+}
+
+.advice-card p{
+
+position:relative;
+
+line-height:1.8;
+
+color:#dddddd;
+
+z-index:2;
+
+}
+
+
+
+/*=========================================================
+                    FOOTER
+=========================================================*/
+
+footer{
+
+text-align:center;
+
+padding:30px 10%;
+
+background:rgba(0,0,0,.45);
+
+border-top:1px solid rgba(0,255,255,.15);
+
+backdrop-filter:blur(15px);
+
+}
+
+footer p{
+
+color:#bbbbbb;
+
+letter-spacing:1px;
+
+text-shadow:
+
+0 0 10px rgba(0,255,255,.45);
+
+}
+
+
+
+/*=========================================================
+                    SCROLL REVEAL
+=========================================================*/
+
+.show{
+
+opacity:1 !important;
+
+transform:
+
+translateY(0)
+
+!important;
+
+transition:
+
+all .8s ease;
+
+}
+
+
+
+/*=========================================================
+                    RESPONSIVE DESIGN
+=========================================================*/
+
+@media(max-width:900px){
+
+header{
+
+flex-direction:column;
+
+gap:20px;
+
+padding:25px;
+
+}
+
+nav ul{
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:18px;
+
+}
+
+.hero h2{
+
+font-size:3.4rem;
+
+}
+
+.page-hero h2{
+
+font-size:2.8rem;
+
+}
+
+.hero-buttons{
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.button{
+
+width:280px;
+
+text-align:center;
+
+}
+
+.status-panel{
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+.ring1{
+
+width:360px;
+
+height:360px;
+
+}
+
+.ring2{
+
+width:480px;
+
+height:480px;
+
+}
+
+.ring3{
+
+width:620px;
+
+height:620px;
+
+}
+
+}
+
+
+
+@media(max-width:600px){
+
+.hero{
+
+padding:70px 7%;
+
+}
+
+.hero h2{
+
+font-size:2.5rem;
+
+}
+
+.hero p{
+
+font-size:1rem;
+
+}
+
+.stats,
+
+.content-grid,
+
+.database-panel,
+
+.advice-grid{
+
+padding-left:7%;
+
+padding-right:7%;
+
+}
+
+.controls input,
+
+.controls select{
+
+min-width:100%;
+
+}
+
+.logo h1{
+
+font-size:1.8rem;
+
+}
+
+.logo p{
+
+font-size:.7rem;
+
+}
+
+}
+
+/*=========================================================
+                FEATURED WEBSITE IMAGES
+=========================================================*/
+
+.hero-banner,
+.featured-image{
+
+    padding:40px 10%;
+
+    text-align:center;
+
+}
+
+.hero-banner img,
+.featured-image img{
+
+    width:100%;
+
+    max-width:1200px;
+
+    border-radius:20px;
+
+    border:1px solid rgba(0,255,255,.25);
+
+    box-shadow:
+
+        0 0 20px rgba(0,255,255,.20),
+
+        0 0 50px rgba(177,0,255,.20);
+
+    transition:.4s;
+
+}
+
+.hero-banner img:hover,
+.featured-image img:hover{
+
+    transform:scale(1.02);
+
+    box-shadow:
+
+        0 0 30px cyan,
+
+        0 0 70px rgba(0,255,255,.35);
+
+}

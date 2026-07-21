@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ==========================================
+         PAGE INFORMATION
+    =========================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        KnowYourCyber | Data Breaches
+
+    </title>
+
+    <!-- ==========================================
+         MAIN STYLESHEET
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         PARTICLE BACKGROUND
+    =========================================== -->
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="cursor-glow"></div>
+
+
+
+    <!-- ==========================================
+         WEBSITE HEADER
+    =========================================== -->
+
+    <header>
+
+        <div class="logo">
+
+            <h1>
+
+                KnowYourCyber
+
+            </h1>
+
+            <p>
+
+                Cyber Threat Intelligence
+
+            </p>
+
+        </div>
+
+
+
+        <!-- ======================================
+             NAVIGATION
+        ======================================= -->
+
+        <nav aria-label="Main Navigation">
+
+            <ul>
+
+                <li>
+
+                    <a href="index.html">
+
+                        Home
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a
+                        href="database.html"
+                        class="active">
+
+                        Data Breaches
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="advice.html">
+
+                        Cyber Safety
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main>
+
+        <!-- ======================================
+             PAGE HEADER
+        ======================================= -->
+
+        <section class="page-hero">
+
+            <p class="terminal-text">
+
+                Secure Connection Established
+
+            </p>
+
+            <h2>
+
+                Cyber Breach Database
+
+            </h2>
+
+            <p>
+
+                Browse real cyber incidents loaded from
+                a local JSON file. Search by company,
+                attack type or year and filter the
+                results by severity.
+
+            </p>
+
+        </section>
+
+
+
+       <!-- ======================================
+     DATABASE HEADER IMAGE
+====================================== -->
+
+<section class="featured-image">
+
+    <img
+        src="images/AccessDenied.jpeg"
+        alt="Access Denied">
+
+</section>
+
+
+
+<!-- ======================================
+     DATABASE CONTROLS
+====================================== -->
+
+        <section class="database-panel">
+
+            <div class="controls">
+
+                <input
+
+                    type="text"
+
+                    id="searchInput"
+
+                    placeholder="Search company, attack type or year..."
+
+                    aria-label="Search Data Breaches"
+
+                >
+
+                <select
+
+                    id="severityFilter"
+
+                    aria-label="Severity Filter"
+
+                >
+
+                    <option value="all">
+
+                        All Severities
+
+                    </option>
+
+                    <option value="Critical">
+
+                        Critical
+
+                    </option>
+
+                    <option value="High">
+
+                        High
+
+                    </option>
+
+                    <option value="Medium">
+
+                        Medium
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 JSON RESULTS
+            =================================== -->
+
+            <div
+
+                id="breachResults"
+
+                class="breach-grid"
+
+            ></div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             SYSTEM WARNING IMAGE
+        ======================================= -->
+
+        <section class="featured-image">
+
+            <img
+                src="images/SystemHacked.jpeg"
+                alt="System Hacked Warning">
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer>
+
+        <p>
+
+            &copy; 2026 KnowYourCyber
+
+            |
+
+            Web Development Project
+
+        </p>
+
+    </footer>
+
+
+
+    <!-- ==========================================
+         MAIN JAVASCRIPT
+    =========================================== -->
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

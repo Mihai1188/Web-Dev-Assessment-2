@@ -1,0 +1,50 @@
+[
+    {
+        "company": "CloudCart",
+        "year": 2021,
+        "attackType": "Phishing",
+        "recordsExposed": "1.2 million",
+        "severity": "High",
+        "description": "Employee login details were stolen through a fake email portal, allowing attackers to access customer records."
+    },
+    {
+        "company": "MediLink Systems",
+        "year": 2020,
+        "attackType": "Ransomware",
+        "recordsExposed": "850,000",
+        "severity": "Critical",
+        "description": "A ransomware attack encrypted medical records and exposed sensitive patient information."
+    },
+    {
+        "company": "EduTrack",
+        "year": 2019,
+        "attackType": "Weak Passwords",
+        "recordsExposed": "430,000",
+        "severity": "Medium",
+        "description": "User accounts were accessed after attackers guessed weak passwords used by students and staff."
+    },
+    {
+        "company": "ShopSphere",
+        "year": 2022,
+        "attackType": "SQL Injection",
+        "recordsExposed": "2.4 million",
+        "severity": "Critical",
+        "description": "A vulnerable website form allowed attackers to extract customer email addresses and payment records."
+    },
+    {
+        "company": "TravelNest",
+        "year": 2023,
+        "attackType": "Third-Party Leak",
+        "recordsExposed": "700,000",
+        "severity": "High",
+        "description": "A supplier system was compromised, leaking customer booking details."
+    },
+    {
+        "company": "FitZone App",
+        "year": 2024,
+        "attackType": "Misconfigured Database",
+        "recordsExposed": "320,000",
+        "severity": "Medium",
+        "description": "A cloud database was left publicly accessible without proper authentication controls."
+    }
+]
